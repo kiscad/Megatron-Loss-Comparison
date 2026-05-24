@@ -45,8 +45,8 @@
         <div class="control-group compact">
           <label for="errorType">Error curve</label>
           <select id="errorType">
-            <option value="relative">Mean relative error</option>
-            <option value="absolute">Mean absolute error</option>
+            <option value="relative">Rel-Error</option>
+            <option value="error">Error</option>
           </select>
         </div>
 
@@ -68,6 +68,10 @@
         <div>
           <span class="stat-label">Compared range</span>
           <strong id="stepRangeLabel">All</strong>
+        </div>
+        <div>
+          <span class="stat-label">Mean error</span>
+          <strong id="meanError">-</strong>
         </div>
         <div>
           <span class="stat-label">Mean absolute error</span>

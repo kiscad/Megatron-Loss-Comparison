@@ -24,6 +24,7 @@
     resetZoom: document.getElementById("resetZoom"),
     matchedPoints: document.getElementById("matchedPoints"),
     stepRangeLabel: document.getElementById("stepRangeLabel"),
+    meanError: document.getElementById("meanError"),
     meanAbsError: document.getElementById("meanAbsError"),
     meanRelError: document.getElementById("meanRelError"),
     chartTitle: document.getElementById("chartTitle"),
@@ -37,7 +38,7 @@
   var state = {
     runs: { base: null, test: null },
     metric: "",
-    errorType: els.errorType.value || "absolute",
+    errorType: els.errorType.value || "error",
     rangeStart: "",
     rangeEnd: "",
     view: null,
@@ -61,7 +62,7 @@
   }
 
   function errorLabel() {
-    return state.errorType === "relative" ? "Mean relative error" : "Mean absolute error";
+    return state.errorType === "relative" ? "Rel-Error" : "Error";
   }
 
   function formatNumber(value) {
@@ -263,11 +264,11 @@
   }
 
   function errorValue(pair, type) {
-    var absolute = Math.abs(pair.test - pair.base);
+    var signed = pair.base - pair.test;
     if (type === "relative") {
-      return pair.base === 0 ? null : absolute / Math.abs(pair.base);
+      return pair.base === 0 ? null : Math.abs(signed) / Math.abs(pair.base);
     }
-    return absolute;
+    return signed;
   }
 
   function errorSeries(pairs, type) {
@@ -285,12 +286,15 @@
       return null;
     }
 
+    var signed = 0;
     var absolute = 0;
     var relative = 0;
     var relativeCount = 0;
 
     pairs.forEach(function (pair) {
-      var abs = Math.abs(pair.test - pair.base);
+      var diff = pair.base - pair.test;
+      var abs = Math.abs(diff);
+      signed += diff;
       absolute += abs;
       if (pair.base !== 0) {
         relative += abs / Math.abs(pair.base);
@@ -300,6 +304,7 @@
 
     return {
       count: pairs.length,
+      meanError: signed / pairs.length,
       meanAbs: absolute / pairs.length,
       meanRelative: relativeCount ? relative / relativeCount : null
     };
@@ -394,6 +399,7 @@
     var stats = errorStats(model.rangedPairs);
     els.matchedPoints.textContent = stats ? String(stats.count) : "0";
     els.stepRangeLabel.textContent = rangeLabel(model.statRange);
+    els.meanError.textContent = stats ? formatNumber(stats.meanError) : "-";
     els.meanAbsError.textContent = stats ? formatNumber(stats.meanAbs) : "-";
     els.meanRelError.textContent = stats && stats.meanRelative !== null ? formatNumber(stats.meanRelative) : "-";
   }
@@ -896,8 +902,8 @@
     els.loadSamples.addEventListener("click", function () {
       els.status.textContent = "Loading bundled logs...";
       Promise.all([
-        fetchLog("../logs/stdout-cuda-A100.log", "stdout-cuda-A100.log"),
-        fetchLog("../logs/stdout-s5000.log", "stdout-s5000.log")
+        fetchLog("../example-logs/stdout-A100.log", "stdout-A100.log"),
+        fetchLog("../example-logs/stdout-S5000.log", "stdout-S5000.log")
       ]).then(function (runs) {
         state.runs.base = runs[0];
         state.runs.test = runs[1];

@@ -43,8 +43,8 @@ http://127.0.0.1:8000/app/
 - **重叠 step 范围**：当两个日志的 step 范围不同时，plot 会使用两者的重叠范围。
 - **缩放**：在主 plot 上拖拽可以同时缩放主 plot 和误差副 plot；点击 **Reset zoom** 恢复完整视图。
 - **指定 step 范围统计**：输入 start/end step 后，只在该闭区间内计算误差统计。
-- **误差摘要**：显示 matched points、mean absolute error 和 mean relative error。
-- **误差副图**：下方副 plot 可选择显示 mean absolute error 或 mean relative error 曲线。
+- **误差摘要**：显示 matched points、mean error、mean absolute error 和 mean relative error。
+- **误差副图**：下方副 plot 可选择显示 Error 或 mean relative error 曲线，其中 Error 为 `base - test`。
 - **Hover 读数**：鼠标移动到 plot 区域时，会显示同步竖线，并在右上角显示最近 step 上每条曲线的数值。
 
 ## 仓库结构
