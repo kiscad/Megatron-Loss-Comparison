@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metrics Curve Compare</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+      <div>Drop log files</div>
+    </div>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Metrics Compare</h1>
+          <p>Compare numeric training metrics from two log files.</p>
+        </div>
+        <div class="actions">
+          <button id="loadSamples" type="button">Load bundled logs</button>
+          <button id="resetZoom" type="button">Reset zoom</button>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Comparison controls">
+        <div class="control-group">
+          <label for="baseFile">Baseline log</label>
+          <input id="baseFile" type="file" accept=".log,.txt,text/plain">
+          <input id="baseLegend" type="text" value="Baseline" aria-label="Baseline legend">
+        </div>
+
+        <div class="control-group">
+          <label for="testFile">Test log</label>
+          <input id="testFile" type="file" accept=".log,.txt,text/plain">
+          <input id="testLegend" type="text" value="Test" aria-label="Test legend">
+        </div>
+
+        <div class="control-group compact">
+          <label for="metricSelect">Compared field</label>
+          <select id="metricSelect">
+            <option value="">Load a log first</option>
+          </select>
+        </div>
+
+        <div class="control-group compact">
+          <label for="errorType">Error curve</label>
+          <select id="errorType">
+            <option value="relative">Mean relative error</option>
+            <option value="absolute">Mean absolute error</option>
+          </select>
+        </div>
+
+        <div class="control-group range-control">
+          <label for="rangeStart">Step range for error stats</label>
+          <div class="range-inputs">
+            <input id="rangeStart" type="number" min="0" step="1" inputmode="numeric" placeholder="Start step">
+            <input id="rangeEnd" type="number" min="0" step="1" inputmode="numeric" placeholder="End step">
+            <button id="clearRange" type="button">All</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Deviation summary">
+        <div>
+          <span class="stat-label">Matched points</span>
+          <strong id="matchedPoints">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">Compared range</span>
+          <strong id="stepRangeLabel">All</strong>
+        </div>
+        <div>
+          <span class="stat-label">Mean absolute error</span>
+          <strong id="meanAbsError">-</strong>
+        </div>
+        <div>
+          <span class="stat-label">Mean relative error</span>
+          <strong id="meanRelError">-</strong>
+        </div>
+      </section>
+
+      <section class="chart-panel" aria-label="Metrics curve chart">
+        <div class="chart-header">
+          <div>
+            <h2 id="chartTitle">Select logs to compare</h2>
+            <p id="chartSubtitle">The x-axis is training iteration. Drag across the main plot to zoom.</p>
+          </div>
+          <div id="legend" class="legend"></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="chart" width="1200" height="620"></canvas>
+        </div>
+        <p id="status" class="status">Upload, drop logs, or load the bundled examples.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
